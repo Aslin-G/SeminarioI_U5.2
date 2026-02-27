@@ -1,0 +1,2794 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seminario de Investigacion I - Unidad 5 (Enfoques Cuantitativo y Cualitativo)</title>
+  <style>
+    :root {
+      --color-fondo: #f5f8fb;
+      --color-blanco: #ffffff;
+      --color-texto: #000000;
+      --color-primario: #2f80c3;
+      --color-secundario: #9156ad;
+      --color-acento: #f39c12;
+      --color-exito: #2ecc71;
+      --color-error: #e74c3c;
+      --color-m1: #16a085;
+      --color-m2: #e67e22;
+      --color-m3: #2f3e52;
+      --color-m4: #d35400;
+      --color-m5: #8e44ad;
+      --color-m6: #c0392b;
+      --sombra-suave: 0 4px 8px rgba(0, 0, 0, 0.1);
+      --sombra-fuerte: 0 12px 20px rgba(0, 0, 0, 0.16);
+      --borde-radio: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, p, span, label, th, td, li, strong, input, select, button, em {
+      color: #000000;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 56px;
+      margin-bottom: 48px;
+      padding: 22px;
+      background: var(--color-blanco);
+      border-radius: var(--borde-radio);
+      box-shadow: var(--sombra-fuerte);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-container::before,
+    .app-container::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.13;
+      animation: flotante 9s ease-in-out infinite;
+    }
+
+    .app-container::before {
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle at 30% 30%, #5dade2, #2f80c3);
+      top: 18px;
+      right: 18px;
+    }
+
+    .app-container::after {
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 30% 30%, #f5b041, #e67e22);
+      bottom: 34px;
+      left: 16px;
+      animation-delay: 1.2s;
+    }
+
+    .app-container > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes flotante {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .btn {
+      font-size: 1.02rem;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #000000;
+      background: linear-gradient(135deg, #bcdcf6, #9ec8eb);
+      box-shadow: 0 4px 15px rgba(47, 128, 195, 0.35);
+      transition: all 0.24s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 7px;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 8px 20px rgba(47, 128, 195, 0.42);
+    }
+
+    .btn-secundario {
+      background: linear-gradient(135deg, #d8dee2, #c6d1d9);
+      box-shadow: 0 4px 15px rgba(127, 140, 141, 0.3);
+    }
+
+    .btn-accion {
+      background: linear-gradient(135deg, #ffe0ac, #ffd18a);
+      box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-exito {
+      background: linear-gradient(135deg, #c8f6dc, #a9ebc8);
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.25);
+    }
+
+    .btn-deshabilitado,
+    .btn:disabled {
+      background: #d4d9dd !important;
+      color: #6f7a83 !important;
+      box-shadow: none !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .pantalla {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .pantalla.activa {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatEmoji {
+      0% {
+        transform: translate(-50%, 0) scale(0.9);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -54px) scale(1.28);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shakeX {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes g5Shrink {
+      from { width: 100%; background: #7fd6a5; }
+      to { width: 0%; background: #f2a3a3; }
+    }
+
+    .emoji-fx {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 2100;
+      pointer-events: none;
+      font-size: 1.7rem;
+      animation: floatEmoji 0.82s ease-out forwards;
+    }
+
+    .g5-anim-shake {
+      animation: shakeX 0.35s ease-in-out;
+    }
+
+    .g5-anim-pulse {
+      box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(46, 204, 113, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+    }
+
+    .g5-timer-box {
+      text-align: center;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid #d7e3ef;
+      box-shadow: var(--sombra-suave);
+      margin-bottom: 16px;
+    }
+
+    .g5-timer-word {
+      font-size: 1.9rem;
+      font-weight: bold;
+      margin-bottom: 14px;
+      min-height: 48px;
+    }
+
+    .g5-timer-bg {
+      width: 100%;
+      height: 18px;
+      background: #eef4f8;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid #c8d8e6;
+    }
+
+    .g5-timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 10px;
+      background: #7fd6a5;
+    }
+
+    .g5-timer-fill.running {
+      animation: g5Shrink 7s linear forwards;
+    }
+
+    .g5-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .g5-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f7fbff;
+      padding: 14px;
+      border-radius: 10px;
+      border: 2px solid #d7e3ef;
+    }
+
+    .g5-cell {
+      background: #ffffff;
+      border: 2px solid #c4d8e9;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 0.98rem;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1.28;
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    .g5-cell:hover {
+      border-color: #6b97bd;
+      transform: translateY(-1px);
+    }
+
+    .g5-cell.activa {
+      background: #eaf7ee;
+      border-color: #58b47b;
+      font-weight: bold;
+    }
+
+    .g5-room {
+      background: #ffffff;
+      border: 2px solid #d7e3ef;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    .g5-question {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .g5-lab-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .g5-lab-btn {
+      border: 2px solid #c4d8e9;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1.03rem;
+      transition: 0.2s;
+    }
+
+    .g5-lab-btn:hover {
+      border-color: #5f91b8;
+      background: #f3f9ff;
+    }
+
+    .g5-radar {
+      background: #ffffff;
+      border: 2px solid #d7e3ef;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .g5-radar-item {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: #2f618d;
+      margin-bottom: 16px;
+      min-height: 56px;
+    }
+
+    .g5-radar-btn {
+      min-width: 200px;
+      margin: 6px;
+      border: 2px solid #bfd5e8;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.03rem;
+      transition: 0.2s;
+    }
+
+    .g5-radar-btn:hover {
+      background: #ecf6ff;
+      border-color: #6d9bc2;
+    }
+
+    .g5-pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .g5-block {
+      height: 48px;
+      background: #ffffff;
+      border: 2px dashed #bdc3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .g5-block:nth-child(1) { max-width: 340px; }
+    .g5-block:nth-child(2) { max-width: 500px; }
+    .g5-block:nth-child(3) { max-width: 660px; }
+    .g5-block:nth-child(4) { max-width: 820px; }
+
+    .g5-block.full {
+      background: #e8f4ff;
+      border-style: solid;
+      border-color: #6ea5cf;
+    }
+
+    .g5-piece-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .g5-piece {
+      background: #ffffff;
+      border: 2px solid #bfd5e8;
+      padding: 10px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .g5-piece:hover {
+      border-color: #5c90b9;
+      background: #f1f8ff;
+    }
+
+    .g5-blender {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid #d7e3ef;
+      flex-wrap: wrap;
+    }
+
+    .g5-slot {
+      width: 44%;
+      min-width: 260px;
+      padding: 18px;
+      border: 2px dashed #bdc3c7;
+      border-radius: 10px;
+      background: #ffffff;
+      text-align: center;
+      cursor: pointer;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.3;
+    }
+
+    .g5-slot:hover {
+      background: #f7fbff;
+    }
+
+    .g5-slot-cuanti {
+      border-color: #74a8cf;
+    }
+
+    .g5-slot-cuali {
+      border-color: #b289cc;
+    }
+
+    .g5-slot.active {
+      background: #edf6ff;
+      border-style: solid;
+      font-weight: bold;
+    }
+
+    .g5-modal {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.97);
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .g5-modal.show {
+      display: flex;
+    }
+
+    .g5-option {
+      width: min(760px, 90%);
+      padding: 12px;
+      margin: 8px;
+      background: #ffffff;
+      border: 2px solid #c4d8e9;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.03rem;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .g5-option:hover {
+      border-color: #5d90b8;
+      background: #f3f9ff;
+    }
+
+    #pantalla-login {
+      text-align: center;
+      padding: 34px 20px;
+    }
+
+    .input-nombre {
+      font-size: 1.2rem;
+      padding: 14px 18px;
+      width: 82%;
+      max-width: 440px;
+      border: 2px solid var(--color-primario);
+      border-radius: 30px;
+      outline: none;
+      margin: 18px 0;
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+      background: #ffffff;
+    }
+
+    .input-nombre:focus {
+      box-shadow: 0 0 14px rgba(47, 128, 195, 0.35);
+    }
+
+    .cabecera-hub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #c8d4de;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .grid-misiones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .tarjeta-mision {
+      background: #ffffff;
+      border-radius: var(--borde-radio);
+      padding: 20px;
+      text-align: center;
+      border: 2px solid #e8eef3;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.26s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tarjeta-mision:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sombra-fuerte);
+    }
+
+    .badge-estado {
+      position: absolute;
+      top: 11px;
+      right: -34px;
+      color: #000000;
+      padding: 5px 30px;
+      transform: rotate(45deg);
+      font-size: 0.76rem;
+      font-weight: bold;
+      display: none;
+      text-transform: uppercase;
+    }
+
+    .tarjeta-mision.completada {
+      border-color: var(--color-exito);
+      background: #f0fdf4;
+    }
+
+    .tarjeta-mision.completada .badge-estado {
+      display: block;
+      background: #c8f6dc;
+    }
+
+    .tarjeta-mision.fallada {
+      border-color: var(--color-error);
+      background: #fdedec;
+    }
+
+    .tarjeta-mision.fallada .badge-estado {
+      display: block;
+      background: #f8d7da;
+    }
+
+    .icono-mision {
+      font-size: 2.95rem;
+      margin-bottom: 8px;
+    }
+
+    .contexto-caja {
+      background: linear-gradient(to right, #f8fbff, #eaf2f8);
+      border-left: 5px solid var(--color-acento);
+      padding: 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .hud-inline {
+      margin-top: 8px;
+      text-align: center;
+      font-weight: bold;
+      background: #f9fcff;
+      border: 1px dashed #b7cedf;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .racha-chip,
+    .combo-chip,
+    .vidas-chip {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid #b8cfe0;
+      background: #eef7ff;
+    }
+
+    .feedback-box {
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 16px;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+      animation: pop 0.3s ease;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .feedback-correcto {
+      background: #d4edda;
+      color: #155724;
+      border: 2px solid #c3e6cb;
+      display: block;
+    }
+
+    .feedback-incorrecto {
+      background: #f8d7da;
+      color: #721c24;
+      border: 2px solid #f5c6cb;
+      display: block;
+    }
+
+    .barra-progreso {
+      width: 100%;
+      height: 16px;
+      border-radius: 30px;
+      background: #e8edf2;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .barra-progreso > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2f80c3, #64b5f6);
+      transition: width 0.22s ease;
+    }
+
+    .enunciado-caja {
+      border: 2px solid #d7e3ef;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 14px;
+      min-height: 90px;
+      margin: 10px 0 14px 0;
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .opcion-rapida {
+      min-width: 200px;
+      margin: 8px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      border: 2px solid #bfd5e8;
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: var(--sombra-suave);
+      transition: 0.2s;
+    }
+
+    .opcion-rapida:hover {
+      transform: translateY(-2px);
+      border-color: #5e8db3;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .memory-card {
+      perspective: 900px;
+      min-height: 112px;
+    }
+
+    .memory-inner {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+
+    .memory-card.volteada .memory-inner {
+      transform: rotateY(180deg);
+    }
+
+    .memory-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: 2px solid #c2d8ea;
+      box-shadow: var(--sombra-suave);
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      line-height: 1.25;
+      font-size: 0.96rem;
+      background: #ffffff;
+    }
+
+    .memory-front {
+      background: linear-gradient(140deg, #f3f9ff, #e5f1fb);
+      font-size: 1.9rem;
+    }
+
+    .memory-back {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mem-emoji {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .memory-card.ok .memory-back {
+      background: #eafaf1;
+      border-color: #2ecc71;
+    }
+
+    .m2-coleccion {
+      text-align: center;
+      margin-top: 8px;
+      padding: 8px;
+      background: #f9fcff;
+      border: 1px dashed #b8cee0;
+      border-radius: 10px;
+      min-height: 40px;
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+    }
+
+    .sort-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+    }
+
+    .sort-bank,
+    .sort-buckets {
+      border: 2px solid #dbe7f1;
+      border-radius: 12px;
+      background: #fbfdff;
+      padding: 12px;
+    }
+
+    .sort-card {
+      width: 100%;
+      text-align: left;
+      border: 2px solid #bfd5e8;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      box-shadow: var(--sombra-suave);
+      line-height: 1.28;
+      transition: 0.2s;
+    }
+
+    .sort-card:hover {
+      border-color: #5e8db3;
+      transform: translateY(-1px);
+    }
+
+    .sort-card.activa {
+      background: #e8f4ff;
+      border-color: #2f80c3;
+    }
+
+    .sort-card small {
+      display: block;
+      margin-top: 5px;
+      font-weight: bold;
+      color: #2f618d;
+    }
+
+    .bucket {
+      border: 2px dashed #aac3d8;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      min-height: 94px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .bucket:hover {
+      border-color: #4d87b5;
+      background: #f3f9ff;
+    }
+
+    .bucket h4 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+    }
+
+    .bucket-list {
+      font-size: 0.92rem;
+      line-height: 1.28;
+      min-height: 40px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .sim-grid select,
+    .lock-card select {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid #c2d6e6;
+      background: #ffffff;
+      padding: 10px;
+      font-size: 1rem;
+    }
+
+    .sim-panel {
+      border: 2px solid #dbe7f1;
+      border-radius: 12px;
+      background: #fbfdff;
+      padding: 12px;
+    }
+
+    .ruta-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .pool-box,
+    .lane-box {
+      border: 2px solid #dbe7f1;
+      border-radius: 12px;
+      background: #fbfdff;
+      padding: 12px;
+    }
+
+    .tile-btn {
+      width: 100%;
+      text-align: left;
+      border: 2px solid #c2d8ea;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 9px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      box-shadow: var(--sombra-suave);
+      transition: 0.2s;
+      line-height: 1.28;
+    }
+
+    .tile-btn:hover {
+      border-color: #5a8db3;
+      transform: translateY(-1px);
+    }
+
+    .tile-btn.activa {
+      background: #e8f4ff;
+      border-color: #2f80c3;
+    }
+
+    .slot {
+      border: 2px dashed #a9c3d8;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+      min-height: 66px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: 0.2s;
+    }
+
+    .slot:hover {
+      border-color: #4f87b4;
+      background: #f5fbff;
+    }
+
+    .slot.error {
+      border-color: #e74c3c !important;
+      background: #ffeceb !important;
+      animation: shakeX 0.22s ease;
+    }
+
+    .lock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .lock-card {
+      border: 2px solid #d8e5ef;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfdff;
+      min-height: 170px;
+    }
+
+    .enfoque-btn {
+      border: 2px solid #bdd4e8;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 8px 10px;
+      margin-right: 8px;
+      margin-top: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .enfoque-btn.activo {
+      background: #dff0ff;
+      border-color: #2f80c3;
+    }
+
+    .panel-examen {
+      border: 2px solid #dfe8f0;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fbfdff;
+    }
+
+    .barra-examen {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+      padding: 10px;
+      border: 1px dashed #bccfdf;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .grid-examen {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .columna-examen {
+      border: 2px solid #e3ebf2;
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      min-height: 340px;
+    }
+
+    .concepto-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+      padding: 10px;
+      border: 2px solid #c1d6e8;
+      border-radius: 8px;
+      background: #f6fbff;
+      cursor: pointer;
+      transition: 0.2s;
+      line-height: 1.25;
+    }
+
+    .concepto-btn:hover {
+      background: #e9f4ff;
+    }
+
+    .concepto-btn.activo {
+      background: #fff1cc;
+      border-color: #d9a232;
+    }
+
+    .concepto-btn.emparejado {
+      display: none;
+    }
+
+    .definicion-slot {
+      border: 2px dashed #bdcbd8;
+      border-radius: 8px;
+      padding: 11px;
+      margin-bottom: 8px;
+      background: #fbfdff;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .definicion-slot:hover {
+      border-color: #6997bf;
+      background: #f4faff;
+    }
+
+    .definicion-slot.lleno {
+      border-style: solid;
+      border-color: #2ecc71;
+      background: #eafaf1;
+      cursor: default;
+    }
+
+    .badge-respuesta {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: #ffe2a2;
+      font-size: 0.82rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      border: 2px solid #e0e8ef;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: var(--sombra-suave);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th, td {
+      border: 1px solid #dee7ef;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f2f7fc;
+      font-weight: bold;
+    }
+
+    .log-lista {
+      margin: 0;
+      padding-left: 24px;
+      max-height: 230px;
+      overflow: auto;
+      border: 1px solid #dce7ef;
+      border-radius: 10px;
+      background: #fcfeff;
+    }
+
+    .log-lista li {
+      margin: 8px 0;
+      line-height: 1.26;
+    }
+
+    #conexion-status {
+      position: fixed;
+      top: 8px;
+      right: 10px;
+      z-index: 1000;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      box-shadow: var(--sombra-suave);
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      color: #000000;
+      user-select: none;
+    }
+
+    .online-bg {
+      background: #c9f3dd;
+    }
+
+    .offline-bg {
+      background: #ffd7d4;
+    }
+
+    #autor-footer {
+      position: fixed;
+      bottom: 8px;
+      right: 10px;
+      z-index: 1000;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid #c8d8e6;
+      box-shadow: var(--sombra-suave);
+    }
+
+    @media (max-width: 960px) {
+      .grid-examen,
+      .lock-grid,
+      .sim-grid,
+      .sort-layout,
+      .ruta-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="conexion-status" class="online-bg">Estado: Verificando red...</div>
+  <div id="autor-footer">Desarrollado por: Aslin Gonzalo Botello Plata</div>
+
+  <div class="app-container">
+    <div id="pantalla-login" class="pantalla activa">
+      <h1 style="font-size:2.3rem; color: var(--color-primario);">Seminario de Investigacion I</h1>
+      <h3>Unidad 5: Enfoques Cuantitativo y Cualitativo (Gerencia Tributaria)</h3>
+      <p style="font-size:1.12rem;">Aplicativo didactico, gamificado y 100% offline para especializacion.</p>
+      <div style="font-size:4.4rem; margin:14px 0;">📊🧠🔍</div>
+      <p>Ingrese su nombre completo para iniciar la experiencia.</p>
+      <input id="input-nombre" class="input-nombre" type="text" autocomplete="off" placeholder="Ej: Nombre Apellido Apellido">
+      <br>
+      <button class="btn" onclick="iniciarAventura()">Iniciar Aventura</button>
+      <div id="feedback-login" class="feedback-box"></div>
+    </div>
+
+    <div id="pantalla-hub" class="pantalla">
+      <div class="cabecera-hub">
+        <div>
+          <h2 style="margin:0; color: var(--color-primario);">Mapa de Misiones - Unidad 5</h2>
+          <span>Investigador/a: <strong id="display-nombre" style="color: #2f618d;"></strong></span>
+        </div>
+        <div style="text-align:right;">
+          <strong>Progreso: <span id="contador-progreso">0</span>/6</strong><br>
+          <strong>Superadas: <span id="contador-superadas">0</span>/6</strong>
+        </div>
+      </div>
+
+      <p style="text-align:center; margin-bottom:20px;">
+        Debe intentar las <strong>6 misiones</strong> ludicas y faciles. Al completar el recorrido se desbloquea la evaluacion final por emparejamiento.
+      </p>
+
+      <div class="grid-misiones">
+        <div class="tarjeta-mision" id="tarjeta-m1">
+          <div class="badge-estado" id="badge-m1"></div>
+          <div class="icono-mision" style="color: var(--color-m1);">⏱️</div>
+          <h3>1. Cinta de Tiempo</h3>
+          <p>Responda rapido para clasificar rasgos metodologicos.</p>
+          <button id="btn-m1" class="btn" onclick="abrirMision(1)" style="background:#c9f0e7;">Ingresar</button>
+        </div>
+
+        <div class="tarjeta-mision" id="tarjeta-m2">
+          <div class="badge-estado" id="badge-m2"></div>
+          <div class="icono-mision" style="color: var(--color-m2);">💻</div>
+          <h3>2. Decodificador de Matriz</h3>
+          <p>Seleccione solo los datos cualitativos correctos.</p>
+          <button id="btn-m2" class="btn" onclick="abrirMision(2)" style="background:#ffe3c2;">Ingresar</button>
+        </div>
+
+        <div class="tarjeta-mision" id="tarjeta-m3">
+          <div class="badge-estado" id="badge-m3"></div>
+          <div class="icono-mision" style="color: var(--color-m3);">🚪</div>
+          <h3>3. Laberinto Metodologico</h3>
+          <p>Tome decisiones secuenciales para salir del reto.</p>
+          <button id="btn-m3" class="btn" onclick="abrirMision(3)" style="background:#d7e2ef;">Ingresar</button>
+        </div>
+
+        <div class="tarjeta-mision" id="tarjeta-m4">
+          <div class="badge-estado" id="badge-m4"></div>
+          <div class="icono-mision" style="color: var(--color-m4);">📡</div>
+          <h3>4. Radar de Herramientas</h3>
+          <p>Calibre instrumentos por enfoque de investigacion.</p>
+          <button id="btn-m4" class="btn" onclick="abrirMision(4)" style="background:#ffe2cc;">Ingresar</button>
+        </div>
+
+        <div class="tarjeta-mision" id="tarjeta-m5">
+          <div class="badge-estado" id="badge-m5"></div>
+          <div class="icono-mision" style="color: var(--color-m5);">🔺</div>
+          <h3>5. Piramide Deductiva</h3>
+          <p>Construya el orden logico cuantitativo paso a paso.</p>
+          <button id="btn-m5" class="btn" onclick="abrirMision(5)" style="background:#ead7f3;">Ingresar</button>
+        </div>
+
+        <div class="tarjeta-mision" id="tarjeta-m6">
+          <div class="badge-estado" id="badge-m6"></div>
+          <div class="icono-mision" style="color: var(--color-m6);">🌪️</div>
+          <h3>6. Licuadora Mixta</h3>
+          <p>Combine una tecnica cuanti y una cuali de forma valida.</p>
+          <button id="btn-m6" class="btn" onclick="abrirMision(6)" style="background:#f7d5d3;">Ingresar</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; border-top:2px solid #e2eaf1; padding-top:20px;">
+        <button id="btn-evaluacion" class="btn btn-deshabilitado" onclick="abrirEvaluacion()" disabled>Evaluacion Final Bloqueada</button>
+      </div>
+    </div>
+
+    <div id="pantalla-m1" class="pantalla">
+      <h2 style="color: var(--color-m1);">Mision 1: Cinta de Tiempo</h2>
+      <div class="contexto-caja">
+        Te apareceran rasgos metodologicos. Tienes <strong>7 segundos</strong> para decidir si corresponde a enfoque <strong>Cuantitativo</strong> o <strong>Cualitativo</strong>.
+        Para superar el reto debes acertar las 4 palabras.
+      </div>
+      <div class="g5-timer-box">
+        <div id="m1-cinta-estado" style="font-weight:bold; margin-bottom:8px;">Palabra 1 de 4</div>
+        <div class="g5-timer-bg"><div class="g5-timer-fill" id="m1-cinta-barra"></div></div>
+        <div class="g5-timer-word" id="m1-cinta-palabra">¿Listo?</div>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:8px;">
+          <button class="btn" id="btn-m1-cuanti" onclick="cintaRespuestaM1('cuanti')" disabled>📊 Cuantitativo</button>
+          <button class="btn" id="btn-m1-cuali" onclick="cintaRespuestaM1('cuali')" disabled>🧠 Cualitativo</button>
+        </div>
+        <button class="btn btn-accion" id="btn-m1-start" onclick="iniciarCintaM1()">Iniciar Cinta</button>
+      </div>
+      <div id="feedback-m1" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn btn-secundario" onclick="volverHub()">Posponer</button>
+      </div>
+    </div>
+
+    <div id="pantalla-m2" class="pantalla">
+      <h2 style="color: var(--color-m2);">Mision 2: Decodificador de Matriz</h2>
+      <div class="contexto-caja" style="border-left-color: var(--color-m2);">
+        Hackea la matriz y selecciona <strong>solo los 4 datos cualitativos</strong>. Si seleccionas datos numericos, fallas.
+      </div>
+      <div id="matriz-m2" class="g5-matrix"></div>
+      <div id="feedback-m2" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn btn-accion" id="btn-eval-m2" onclick="evaluarM2()">Extraer Datos</button>
+        <button class="btn" onclick="reiniciarM2()">Reiniciar Matriz</button>
+        <button class="btn btn-secundario" onclick="volverHub()">Posponer</button>
+      </div>
+    </div>
+
+    <div id="pantalla-m3" class="pantalla">
+      <h2 style="color: var(--color-m3);">Mision 3: Laberinto Metodologico</h2>
+      <div class="contexto-caja" style="border-left-color: var(--color-m3);">
+        Estas en un estudio con enfoque cuantitativo aplicado a gerencia tributaria. Toma las 3 decisiones correctas para salir del laberinto.
+      </div>
+      <div class="g5-room" id="m3-room">
+        <div class="g5-question" id="m3-pregunta">Cargando escenario...</div>
+        <div class="g5-lab-options" id="m3-opciones"></div>
+      </div>
+      <div id="feedback-m3" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn" onclick="reiniciarM3()">Reiniciar Laberinto</button>
+        <button class="btn btn-secundario" onclick="volverHub()">Posponer</button>
+      </div>
+    </div>
+
+    <div id="pantalla-m4" class="pantalla">
+      <h2 style="color: var(--color-m4);">Mision 4: Radar de Herramientas</h2>
+      <div class="contexto-caja" style="border-left-color: var(--color-m4);">
+        Identifica a que enfoque pertenece el instrumento mostrado. Debes calibrar 3 instrumentos seguidos.
+      </div>
+      <div class="g5-radar" id="m4-radar-box">
+        <div style="font-weight:bold; margin-bottom:8px;" id="m4-contador">Instrumento 1 de 3</div>
+        <div class="g5-radar-item" id="m4-instrumento">\"Cuestionario Estructurado\"</div>
+        <div style="text-align:center;">
+          <button class="g5-radar-btn" onclick="calibrarRadarM4('cuanti')">📊 Cuantitativo</button>
+          <button class="g5-radar-btn" onclick="calibrarRadarM4('mixto')">🔀 Mixto</button>
+          <button class="g5-radar-btn" onclick="calibrarRadarM4('cuali')">🧠 Cualitativo</button>
+        </div>
+      </div>
+      <div id="feedback-m4" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn" onclick="reiniciarM4()">Reiniciar Radar</button>
+        <button class="btn btn-secundario" onclick="volverHub()">Posponer</button>
+      </div>
+    </div>
+
+    <div id="pantalla-m5" class="pantalla">
+      <h2 style="color: var(--color-m5);">Mision 5: Piramide Deductiva</h2>
+      <div class="contexto-caja" style="border-left-color: var(--color-m5);">
+        Construye el orden deductivo del enfoque cuantitativo: de lo general a lo particular.
+      </div>
+      <div class="g5-pyramid">
+        <div class="g5-block" id="m5-bloque-1">1. (Vacio)</div>
+        <div class="g5-block" id="m5-bloque-2">2. (Vacio)</div>
+        <div class="g5-block" id="m5-bloque-3">3. (Vacio)</div>
+        <div class="g5-block" id="m5-bloque-4">4. (Vacio)</div>
+      </div>
+      <div class="g5-piece-pool" id="m5-pool"></div>
+      <div id="feedback-m5" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button id="btn-eval-m5" class="btn btn-accion" onclick="evaluarM5()" style="display:none;">Verificar Piramide</button>
+        <button class="btn" onclick="limpiarM5(true)">Desarmar</button>
+        <button class="btn btn-secundario" onclick="volverHub()">Posponer</button>
+      </div>
+    </div>
+
+    <div id="pantalla-m6" class="pantalla">
+      <h2 style="color: var(--color-m6);">Mision 6: Licuadora Mixta</h2>
+      <div class="contexto-caja" style="border-left-color: var(--color-m6);">
+        El problema requiere triangulacion. Elige una tecnica cuantitativa y una cualitativa que se complementen.
+      </div>
+      <div class="g5-blender">
+        <div class="g5-slot g5-slot-cuanti" id="slot-cuanti" onclick="abrirModalLic('cuanti')">
+          <span style="font-size:2rem;">📊</span><br>+ Agregar tecnica cuantitativa
+        </div>
+        <div style="font-size:2.2rem;">🌪️</div>
+        <div class="g5-slot g5-slot-cuali" id="slot-cuali" onclick="abrirModalLic('cuali')">
+          <span style="font-size:2rem;">🧠</span><br>+ Agregar tecnica cualitativa
+        </div>
+      </div>
+
+      <div class="g5-modal" id="modal-lic-cuanti">
+        <h3 style="margin-bottom:8px;">Selecciona tecnica cuantitativa</h3>
+        <button class="g5-option" onclick="seleccionarIngrediente('cuanti','Encuesta estructurada sobre ingresos y cumplimiento',true)">A) Encuesta estructurada sobre ingresos y cumplimiento</button>
+        <button class="g5-option" onclick="seleccionarIngrediente('cuanti','Historia de vida de contribuyentes',false)">B) Historia de vida de contribuyentes</button>
+        <button class="g5-option" onclick="seleccionarIngrediente('cuanti','Observacion participante abierta',false)">C) Observacion participante abierta</button>
+      </div>
+      <div class="g5-modal" id="modal-lic-cuali">
+        <h3 style="margin-bottom:8px;">Selecciona tecnica cualitativa</h3>
+        <button class="g5-option" onclick="seleccionarIngrediente('cuali','Base de datos de declaraciones',false)">A) Base de datos de declaraciones</button>
+        <button class="g5-option" onclick="seleccionarIngrediente('cuali','Entrevistas en profundidad a comerciantes',true)">B) Entrevistas en profundidad a comerciantes</button>
+        <button class="g5-option" onclick="seleccionarIngrediente('cuali','Calculo de promedio de recaudo',false)">C) Calculo de promedio de recaudo</button>
+      </div>
+
+      <div id="feedback-m6" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="btn btn-accion" id="btn-eval-m6" onclick="evaluarM6()">Licuar Metodos</button>
+        <button class="btn" onclick="reiniciarM6()">Reiniciar Mezcla</button>
+        <button class="btn btn-secundario" onclick="volverHub()">Posponer</button>
+      </div>
+    </div>
+
+    <div id="pantalla-evaluacion" class="pantalla">
+      <h2 style="color: var(--color-secundario);">Evaluacion Final - Unidad 5</h2>
+      <p style="text-align:center;">Empareje los 10 conceptos con su definicion correcta. Limite maximo de errores: <strong>5</strong>.</p>
+      <div class="panel-examen">
+        <div class="barra-examen">
+          <strong id="estado-pregunta">Emparejados: 0 de 10</strong>
+          <strong id="estado-puntaje">Puntaje: 0 / 100</strong>
+          <strong id="estado-errores-examen">Errores: 0 / 5</strong>
+        </div>
+        <div class="grid-examen">
+          <div class="columna-examen" id="col-conceptos"></div>
+          <div class="columna-examen" id="col-definiciones"></div>
+        </div>
+        <div id="feedback-examen" class="feedback-box"></div>
+        <div style="text-align:center; margin-top:12px;">
+          <button class="btn btn-secundario" onclick="volverHub()">Volver al Hub</button>
+          <button id="btn-ir-registro" class="btn btn-exito" onclick="abrirRegistro()" style="display:none;">Ir a Registro Final</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pantalla-registro" class="pantalla">
+      <h2 style="color: var(--color-primario);">Registro Integral de Actividad</h2>
+      <p style="text-align:center;">Resumen de desempeno y trazabilidad del recorrido academico gamificado.</p>
+
+      <div class="tabla-wrap" style="margin-bottom:18px;">
+        <table>
+          <tbody>
+            <tr>
+              <th>Estudiante</th>
+              <td id="reg-nombre">-</td>
+              <th>Fecha de inicio</th>
+              <td id="reg-inicio">-</td>
+            </tr>
+            <tr>
+              <th>Fecha de cierre</th>
+              <td id="reg-fin">-</td>
+              <th>Tiempo total</th>
+              <td id="reg-tiempo">-</td>
+            </tr>
+            <tr>
+              <th>Misiones aprobadas</th>
+              <td id="reg-misiones-ok">0</td>
+              <th>Misiones no aprobadas</th>
+              <td id="reg-misiones-fail">0</td>
+            </tr>
+            <tr>
+              <th>Puntaje misiones</th>
+              <td id="reg-puntos-misiones">0 / 60</td>
+              <th>Puntaje evaluacion</th>
+              <td id="reg-puntos-examen">0 / 100</td>
+            </tr>
+            <tr>
+              <th>Puntaje total</th>
+              <td id="reg-puntos-total">0 / 160</td>
+              <th>Eventos registrados</th>
+              <td id="reg-eventos">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="text-align:left;">Misiones intentadas</h3>
+      <div class="tabla-wrap" style="margin-bottom:18px;">
+        <table id="tabla-misiones">
+          <thead>
+            <tr>
+              <th>Mision</th>
+              <th>Estado</th>
+              <th>Intento</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3 style="text-align:left;">Emparejamientos del Examen</h3>
+      <div class="tabla-wrap" style="margin-bottom:18px;">
+        <table id="tabla-examen">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Concepto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3 style="text-align:left;">Bitacora de Interaccion</h3>
+      <ol id="lista-logs" class="log-lista"></ol>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-exito" onclick="descargarCertificadoPDF()">Descargar Diploma PDF</button>
+        <button class="btn" onclick="reiniciarAplicacion()">Nueva sesion</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "seminario_investigacion_u5_enfoques_gt_v1";
+      const STATE_VERSION = 1;
+      const AUTHOR_NAME = "Aslin Gonzalo Botello Plata";
+      const PUNTOS_MISION = 10;
+      const PUNTOS_EMPAREJAMIENTO = 10;
+      const MAX_ERRORES_EXAMEN = 5;
+
+      const EXAMEN_PAREJAS = [
+        { id: 1, concepto: "Enfoque cuantitativo", definicion: "Mide variables y analiza datos numericos para contrastar hipotesis." },
+        { id: 2, concepto: "Enfoque cualitativo", definicion: "Comprende significados, experiencias y contextos desde una mirada interpretativa." },
+        { id: 3, concepto: "Enfoque mixto", definicion: "Integra tecnicas cuantitativas y cualitativas en un mismo estudio." },
+        { id: 4, concepto: "Encuesta estructurada", definicion: "Instrumento cerrado orientado a recolectar datos estandarizados." },
+        { id: 5, concepto: "Entrevista en profundidad", definicion: "Tecnica flexible para explorar percepciones y sentidos del fenomeno." },
+        { id: 6, concepto: "Muestreo probabilistico", definicion: "Seleccion aleatoria que permite inferencia estadistica a la poblacion." },
+        { id: 7, concepto: "Muestreo teorico", definicion: "Seleccion progresiva de casos segun saturacion conceptual." },
+        { id: 8, concepto: "Analisis estadistico", definicion: "Procesamiento numerico para estimar relaciones, tendencias y efectos." },
+        { id: 9, concepto: "Analisis de contenido", definicion: "Codificacion e interpretacion de categorias en discursos y textos." },
+        { id: 10, concepto: "Triangulacion", definicion: "Contraste de fuentes, tecnicas o datos para robustecer hallazgos." }
+      ];
+
+      const M1_CINTA = [
+        { txt: "Medicion de porcentajes de cumplimiento tributario", tipo: "cuanti" },
+        { txt: "Entrevistas en profundidad a contadores", tipo: "cuali" },
+        { txt: "Prueba estadistica de correlacion", tipo: "cuanti" },
+        { txt: "Relatos de experiencia ante fiscalizaciones", tipo: "cuali" }
+      ];
+
+      const M2_MATRIX_DATA = [
+        { txt: "98% de recaudo", cuali: false },
+        { txt: "\"Siento carga tributaria alta\"", cuali: true },
+        { txt: "Promedio de mora", cuali: false },
+        { txt: "Tasa de sanciones", cuali: false },
+        { txt: "Diario de campo fiscal", cuali: true },
+        { txt: "Varianza y desviacion", cuali: false },
+        { txt: "Prueba t de muestras", cuali: false },
+        { txt: "Observacion participante", cuali: true },
+        { txt: "Historia de vida empresarial", cuali: true }
+      ];
+
+      const M3_LABERINTO = [
+        {
+          preg: "Paso 1: Para un estudio cuantitativo, ¿que tipo de muestra eliges?",
+          op1: "Muestra probabilistica",
+          ok1: true,
+          op2: "Muestra por conveniencia",
+          ok2: false
+        },
+        {
+          preg: "Paso 2: ¿Que instrumento es mas coherente?",
+          op1: "Cuestionario cerrado con escala",
+          ok1: true,
+          op2: "Entrevista abierta larga",
+          ok2: false
+        },
+        {
+          preg: "Paso 3: ¿Como analizas los datos recolectados?",
+          op1: "Analisis estadistico",
+          ok1: true,
+          op2: "Analisis de discurso narrativo",
+          ok2: false
+        }
+      ];
+
+      const M4_RADAR = [
+        { txt: "Cuestionario estructurado sobre pagos", tipo: "cuanti" },
+        { txt: "Entrevista semiestructurada a comerciantes", tipo: "cuali" },
+        { txt: "Encuesta + grupo focal sobre cultura fiscal", tipo: "mixto" }
+      ];
+
+      const M5_PIEZAS = [
+        "Teoria general del fenomeno tributario",
+        "Deduccion de hipotesis",
+        "Recoleccion de datos empiricos",
+        "Confirmacion o rechazo de hipotesis"
+      ];
+
+      const M6_OPCIONES = {
+        cuanti: [
+          { txt: "Encuesta estructurada sobre ingresos y cumplimiento", ok: true },
+          { txt: "Historia de vida de contribuyentes", ok: false },
+          { txt: "Observacion participante abierta", ok: false }
+        ],
+        cuali: [
+          { txt: "Base de datos de declaraciones", ok: false },
+          { txt: "Entrevistas en profundidad a comerciantes", ok: true },
+          { txt: "Calculo de promedio de recaudo", ok: false }
+        ]
+      };
+
+      let autoContinueTimer = null;
+
+      let m1Idx = 0;
+      let m1Timer = null;
+      let m1Activo = false;
+
+      let m2Matriz = [];
+      let m2Seleccion = {};
+
+      let m3Paso = 0;
+
+      let m4Idx = 0;
+
+      let m5Nivel = 1;
+      let m5Orden = [];
+
+      let m6Cuanti = { txt: null, ok: false };
+      let m6Cuali = { txt: null, ok: false };
+
+      function createInitialState() {
+        return {
+          version: STATE_VERSION,
+          nombre: "",
+          inicioMs: 0,
+          finMs: 0,
+          pantalla: "pantalla-login",
+          misiones: { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null },
+          intentos: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+          puntajeMisiones: 0,
+          examen: {
+            puntaje: 0,
+            aciertos: 0,
+            errores: 0,
+            respuestas: [],
+            emparejados: {},
+            conceptoActivo: null,
+            ordenConceptos: [],
+            ordenDefiniciones: [],
+            finalizado: false
+          },
+          logs: []
+        };
+      }
+
+      function validateState(parsed) {
+        if (!parsed || typeof parsed !== "object") return null;
+        if (parsed.version !== STATE_VERSION) return null;
+
+        const base = createInitialState();
+        base.nombre = typeof parsed.nombre === "string" ? parsed.nombre : "";
+        base.inicioMs = typeof parsed.inicioMs === "number" ? parsed.inicioMs : 0;
+        base.finMs = typeof parsed.finMs === "number" ? parsed.finMs : 0;
+        base.pantalla = typeof parsed.pantalla === "string" ? parsed.pantalla : "pantalla-login";
+
+        for (let i = 1; i <= 6; i += 1) {
+          const m = parsed.misiones ? parsed.misiones[i] : null;
+          base.misiones[i] = (m === true || m === false) ? m : null;
+          const intento = parsed.intentos ? parsed.intentos[i] : 0;
+          base.intentos[i] = typeof intento === "number" ? intento : 0;
+        }
+
+        base.puntajeMisiones = typeof parsed.puntajeMisiones === "number" ? parsed.puntajeMisiones : 0;
+        if (parsed.examen && typeof parsed.examen === "object") {
+          base.examen.puntaje = typeof parsed.examen.puntaje === "number" ? parsed.examen.puntaje : 0;
+          base.examen.aciertos = typeof parsed.examen.aciertos === "number" ? parsed.examen.aciertos : 0;
+          base.examen.errores = typeof parsed.examen.errores === "number" ? parsed.examen.errores : 0;
+          base.examen.respuestas = Array.isArray(parsed.examen.respuestas) ? parsed.examen.respuestas : [];
+          base.examen.emparejados = parsed.examen.emparejados && typeof parsed.examen.emparejados === "object" ? parsed.examen.emparejados : {};
+          base.examen.conceptoActivo = typeof parsed.examen.conceptoActivo === "number" ? parsed.examen.conceptoActivo : null;
+          base.examen.ordenConceptos = Array.isArray(parsed.examen.ordenConceptos) ? parsed.examen.ordenConceptos : [];
+          base.examen.ordenDefiniciones = Array.isArray(parsed.examen.ordenDefiniciones) ? parsed.examen.ordenDefiniciones : [];
+          base.examen.finalizado = !!parsed.examen.finalizado;
+        }
+        if (base.examen.errores < 0) base.examen.errores = 0;
+        if (base.examen.errores > MAX_ERRORES_EXAMEN) base.examen.errores = MAX_ERRORES_EXAMEN;
+
+        base.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+        return base;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          return validateState(parsed) || createInitialState();
+        } catch (error) {
+          return createInitialState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function addLog(message) {
+        state.logs.push({ at: new Date().toISOString(), message: message });
+        saveState();
+      }
+
+      function formatDateIso(iso) {
+        if (!iso) return "-";
+        const d = new Date(iso);
+        return d.toLocaleString("es-CO", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      function formatMs(ms) {
+        if (!ms || ms < 0) return "00:00:00";
+        const total = Math.floor(ms / 1000);
+        const hh = String(Math.floor(total / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+        const ss = String(total % 60).padStart(2, "0");
+        return hh + ":" + mm + ":" + ss;
+      }
+
+      function verificarRed() {
+        const banner = document.getElementById("conexion-status");
+        if (navigator.onLine) {
+          banner.className = "online-bg";
+          banner.textContent = "Estado: Conectado a Internet";
+        } else {
+          banner.className = "offline-bg";
+          banner.textContent = "Estado: Modo Offline Activo";
+        }
+      }
+
+      function mostrarPantalla(id) {
+        document.querySelectorAll(".pantalla").forEach(function (p) {
+          p.classList.remove("activa");
+        });
+        const target = document.getElementById(id);
+        if (target) target.classList.add("activa");
+        state.pantalla = id;
+        saveState();
+        window.scrollTo(0, 0);
+      }
+
+      function mostrarFeedbackLogin(tipo, texto) {
+        const box = document.getElementById("feedback-login");
+        box.className = "feedback-box " + (tipo === "ok" ? "feedback-correcto" : "feedback-incorrecto");
+        box.textContent = texto;
+      }
+
+      function lanzarEmojiFx(emoji) {
+        const fx = document.createElement("div");
+        fx.className = "emoji-fx";
+        fx.textContent = emoji || "✨";
+        fx.style.left = (window.innerWidth / 2) + "px";
+        fx.style.top = (window.innerHeight * 0.36) + "px";
+        document.body.appendChild(fx);
+        setTimeout(function () {
+          if (fx.parentNode) fx.parentNode.removeChild(fx);
+        }, 860);
+      }
+
+      function iniciarAventura() {
+        const input = document.getElementById("input-nombre").value.trim();
+        const partes = input.split(/\s+/).filter(Boolean);
+        if (input.length < 8 || partes.length < 2) {
+          mostrarFeedbackLogin("error", "Ingrese nombres y apellidos completos para iniciar.");
+          return;
+        }
+
+        if (!state.inicioMs) {
+          state.inicioMs = Date.now();
+          addLog("Inicio de sesion de " + input + ".");
+        }
+        state.nombre = input;
+        saveState();
+        document.getElementById("display-nombre").textContent = input;
+        mostrarPantalla("pantalla-hub");
+        actualizarHub();
+      }
+
+      function volverHub() {
+        if (autoContinueTimer) {
+          clearTimeout(autoContinueTimer);
+          autoContinueTimer = null;
+        }
+        actualizarHub();
+        mostrarPantalla("pantalla-hub");
+      }
+
+      function abrirMision(num) {
+        if (state.misiones[num] !== null) {
+          alert("Esta mision ya fue intentada y se encuentra cerrada.");
+          return;
+        }
+        addLog("Ingreso a mision " + num + ".");
+        mostrarPantalla("pantalla-m" + num);
+        if (num === 1) initM1();
+        if (num === 2) initM2();
+        if (num === 3) initM3();
+        if (num === 4) initM4();
+        if (num === 5) initM5();
+        if (num === 6) initM6();
+      }
+
+      function processMissionResult(numMision, esCorrecto, feedbackId, msgOk, msgFail) {
+        if (state.misiones[numMision] !== null) return;
+
+        state.intentos[numMision] = (state.intentos[numMision] || 0) + 1;
+        state.misiones[numMision] = esCorrecto;
+        if (esCorrecto) state.puntajeMisiones += PUNTOS_MISION;
+
+        const f = document.getElementById(feedbackId);
+        if (f) {
+          if (esCorrecto) {
+            f.className = "feedback-box feedback-correcto";
+            f.innerHTML = "Excelente. " + msgOk + " ✅<br><small>Volviendo al mapa...</small>";
+          } else {
+            f.className = "feedback-box feedback-incorrecto";
+            f.innerHTML = "Respuesta incorrecta. " + msgFail + " ❌<br><small>Intento agotado. Volviendo al mapa...</small>";
+          }
+        }
+
+        addLog("Mision " + numMision + (esCorrecto ? " superada." : " fallada."));
+        const btnEval = document.getElementById("btn-eval-m" + numMision);
+        if (btnEval) btnEval.style.display = "none";
+
+        saveState();
+        setTimeout(function () {
+          actualizarHub();
+          mostrarPantalla("pantalla-hub");
+        }, 2300);
+      }
+
+      function actualizarHub() {
+        let intentadas = 0;
+        let superadas = 0;
+        for (let i = 1; i <= 6; i += 1) {
+          const estado = state.misiones[i];
+          const tarjeta = document.getElementById("tarjeta-m" + i);
+          const badge = document.getElementById("badge-m" + i);
+          const btn = document.getElementById("btn-m" + i);
+
+          tarjeta.classList.remove("completada", "fallada");
+          badge.style.display = "none";
+          badge.textContent = "";
+
+          if (estado !== null) {
+            intentadas += 1;
+            btn.disabled = true;
+            btn.textContent = "Cerrada";
+            btn.classList.add("btn-deshabilitado");
+            if (estado === true) {
+              superadas += 1;
+              tarjeta.classList.add("completada");
+              badge.style.display = "block";
+              badge.textContent = "Lograda";
+            } else {
+              tarjeta.classList.add("fallada");
+              badge.style.display = "block";
+              badge.textContent = "Fallada";
+            }
+          } else {
+            btn.disabled = false;
+            btn.textContent = "Ingresar";
+            btn.classList.remove("btn-deshabilitado");
+          }
+        }
+
+        document.getElementById("contador-progreso").textContent = String(intentadas);
+        document.getElementById("contador-superadas").textContent = String(superadas);
+        document.getElementById("display-nombre").textContent = state.nombre || "";
+
+        const btnEval = document.getElementById("btn-evaluacion");
+        if (intentadas === 6) {
+          btnEval.disabled = false;
+          btnEval.classList.remove("btn-deshabilitado");
+          btnEval.innerHTML = "Iniciar Evaluacion Final";
+          btnEval.style.background = "linear-gradient(135deg, #c8f6dc, #a9ebc8)";
+        } else {
+          btnEval.disabled = true;
+          btnEval.classList.add("btn-deshabilitado");
+          btnEval.innerHTML = "Evaluacion Final Bloqueada";
+          btnEval.style.background = "";
+        }
+      }
+
+      function mezclarArreglo(lista) {
+        const arr = lista.slice();
+        for (let i = arr.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      // M1 - Cinta de tiempo
+      function initM1() {
+        limpiarM1();
+      }
+
+      function limpiarM1() {
+        m1Idx = 0;
+        m1Activo = false;
+        if (m1Timer) clearTimeout(m1Timer);
+        const barra = document.getElementById("m1-cinta-barra");
+        barra.classList.remove("running");
+        barra.style.width = "100%";
+        document.getElementById("m1-cinta-palabra").textContent = "¿Listo?";
+        document.getElementById("m1-cinta-estado").textContent = "Palabra 1 de 4";
+        document.getElementById("btn-m1-cuanti").disabled = true;
+        document.getElementById("btn-m1-cuali").disabled = true;
+        document.getElementById("btn-m1-start").style.display = "inline-block";
+        document.getElementById("feedback-m1").style.display = "none";
+      }
+
+      function iniciarCintaM1() {
+        if (state.misiones[1] !== null) return;
+        document.getElementById("btn-m1-start").style.display = "none";
+        document.getElementById("btn-m1-cuanti").disabled = false;
+        document.getElementById("btn-m1-cuali").disabled = false;
+        lanzarPalabraM1();
+      }
+
+      function lanzarPalabraM1() {
+        if (m1Idx >= M1_CINTA.length) {
+          m1Activo = false;
+          document.getElementById("btn-m1-cuanti").disabled = true;
+          document.getElementById("btn-m1-cuali").disabled = true;
+          processMissionResult(1, true, "feedback-m1", "Supero la cinta con reflejos metodologicos.", "");
+          return;
+        }
+
+        m1Activo = true;
+        document.getElementById("m1-cinta-estado").textContent = "Palabra " + (m1Idx + 1) + " de " + M1_CINTA.length;
+        document.getElementById("m1-cinta-palabra").textContent = M1_CINTA[m1Idx].txt;
+        const barra = document.getElementById("m1-cinta-barra");
+        barra.classList.remove("running");
+        void barra.offsetWidth;
+        barra.classList.add("running");
+
+        if (m1Timer) clearTimeout(m1Timer);
+        m1Timer = setTimeout(function () {
+          if (!m1Activo) return;
+          fallarM1("Tiempo agotado. Debes responder mas rapido.");
+        }, 7000);
+      }
+
+      function cintaRespuestaM1(tipo) {
+        if (!m1Activo || state.misiones[1] !== null) return;
+        if (m1Timer) clearTimeout(m1Timer);
+        const ok = M1_CINTA[m1Idx].tipo === tipo;
+        if (ok) {
+          lanzarEmojiFx("✅");
+          m1Idx += 1;
+          setTimeout(lanzarPalabraM1, 180);
+        } else {
+          fallarM1("Esa caracteristica corresponde al otro enfoque.");
+        }
+      }
+
+      function fallarM1(msg) {
+        m1Activo = false;
+        document.getElementById("btn-m1-cuanti").disabled = true;
+        document.getElementById("btn-m1-cuali").disabled = true;
+        document.getElementById("m1-cinta-barra").classList.remove("running");
+        processMissionResult(1, false, "feedback-m1", "", msg);
+      }
+
+      // M2 - Matriz
+      function initM2() {
+        reiniciarM2();
+      }
+
+      function reiniciarM2() {
+        if (state.misiones[2] !== null) return;
+        m2Matriz = mezclarArreglo(M2_MATRIX_DATA);
+        m2Seleccion = {};
+        document.getElementById("feedback-m2").style.display = "none";
+        document.getElementById("btn-eval-m2").style.display = "inline-block";
+        renderM2();
+      }
+
+      function renderM2() {
+        const mat = document.getElementById("matriz-m2");
+        mat.innerHTML = "";
+        m2Matriz.forEach(function (item, i) {
+          const celda = document.createElement("div");
+          celda.className = "g5-cell" + (m2Seleccion[i] ? " activa" : "");
+          celda.textContent = item.txt;
+          celda.onclick = function () {
+            m2Seleccion[i] = !m2Seleccion[i];
+            renderM2();
+          };
+          mat.appendChild(celda);
+        });
+      }
+
+      function evaluarM2() {
+        let cualiSeleccionadas = 0;
+        let erroneas = 0;
+        m2Matriz.forEach(function (item, i) {
+          if (!m2Seleccion[i]) return;
+          if (item.cuali) cualiSeleccionadas += 1;
+          else erroneas += 1;
+        });
+        if (cualiSeleccionadas === 4 && erroneas === 0) {
+          processMissionResult(2, true, "feedback-m2", "Matriz decodificada correctamente.", "");
+        } else {
+          document.getElementById("matriz-m2").classList.add("g5-anim-shake");
+          setTimeout(function () {
+            document.getElementById("matriz-m2").classList.remove("g5-anim-shake");
+          }, 380);
+          processMissionResult(2, false, "feedback-m2", "", "Seleccionaste datos que no eran cualitativos.");
+        }
+      }
+
+      // M3 - Laberinto
+      function initM3() {
+        reiniciarM3();
+      }
+
+      function reiniciarM3() {
+        if (state.misiones[3] !== null) return;
+        m3Paso = 0;
+        document.getElementById("feedback-m3").style.display = "none";
+        document.getElementById("m3-room").style.display = "block";
+        cargarPasoM3();
+      }
+
+      function cargarPasoM3() {
+        if (m3Paso >= M3_LABERINTO.length) {
+          processMissionResult(3, true, "feedback-m3", "Saliste del laberinto con diseno coherente.", "");
+          document.getElementById("m3-room").style.display = "none";
+          return;
+        }
+        const paso = M3_LABERINTO[m3Paso];
+        document.getElementById("m3-pregunta").textContent = paso.preg;
+        const ops = document.getElementById("m3-opciones");
+        const botones = [
+          { txt: "A) " + paso.op1, ok: paso.ok1 },
+          { txt: "B) " + paso.op2, ok: paso.ok2 }
+        ];
+        ops.innerHTML = "";
+        mezclarArreglo(botones).forEach(function (b) {
+          const btn = document.createElement("button");
+          btn.className = "g5-lab-btn";
+          btn.textContent = b.txt;
+          btn.onclick = function () { clickLaberintoM3(b.ok); };
+          ops.appendChild(btn);
+        });
+      }
+
+      function clickLaberintoM3(esCorrecto) {
+        if (state.misiones[3] !== null) return;
+        if (esCorrecto) {
+          lanzarEmojiFx("🚪");
+          m3Paso += 1;
+          cargarPasoM3();
+        } else {
+          document.getElementById("m3-room").classList.add("g5-anim-shake");
+          setTimeout(function () {
+            document.getElementById("m3-room").classList.remove("g5-anim-shake");
+          }, 360);
+          processMissionResult(3, false, "feedback-m3", "", "Tomaste una decision metodologica incorrecta.");
+        }
+      }
+
+      // M4 - Radar
+      function initM4() {
+        reiniciarM4();
+      }
+
+      function reiniciarM4() {
+        if (state.misiones[4] !== null) return;
+        m4Idx = 0;
+        document.getElementById("feedback-m4").style.display = "none";
+        renderM4();
+      }
+
+      function renderM4() {
+        if (m4Idx >= M4_RADAR.length) {
+          processMissionResult(4, true, "feedback-m4", "Calibraste correctamente los instrumentos.", "");
+          return;
+        }
+        document.getElementById("m4-contador").textContent = "Instrumento " + (m4Idx + 1) + " de " + M4_RADAR.length;
+        document.getElementById("m4-instrumento").textContent = "\"" + M4_RADAR[m4Idx].txt + "\"";
+      }
+
+      function calibrarRadarM4(tipo) {
+        if (state.misiones[4] !== null) return;
+        if (M4_RADAR[m4Idx].tipo === tipo) {
+          lanzarEmojiFx("📡");
+          m4Idx += 1;
+          renderM4();
+        } else {
+          document.getElementById("m4-radar-box").classList.add("g5-anim-shake");
+          setTimeout(function () {
+            document.getElementById("m4-radar-box").classList.remove("g5-anim-shake");
+          }, 360);
+          processMissionResult(4, false, "feedback-m4", "", "Ese instrumento pertenece a otro enfoque.");
+        }
+      }
+
+      // M5 - Piramide
+      function initM5() {
+        limpiarM5(false);
+      }
+
+      function limpiarM5(manual) {
+        if (state.misiones[5] !== null) return;
+        m5Nivel = 1;
+        m5Orden = [];
+        for (let i = 1; i <= 4; i += 1) {
+          const b = document.getElementById("m5-bloque-" + i);
+          b.textContent = i + ". (Vacio)";
+          b.classList.remove("full");
+        }
+        const pool = document.getElementById("m5-pool");
+        pool.innerHTML = "";
+        mezclarArreglo(M5_PIEZAS).forEach(function (pieza) {
+          const btn = document.createElement("button");
+          btn.className = "g5-piece";
+          btn.textContent = pieza;
+          btn.onclick = function () {
+            agregarBloqueM5(btn, pieza);
+          };
+          pool.appendChild(btn);
+        });
+        document.getElementById("btn-eval-m5").style.display = "none";
+        document.getElementById("feedback-m5").style.display = "none";
+      }
+
+      function agregarBloqueM5(btn, texto) {
+        if (state.misiones[5] !== null || m5Nivel > 4) return;
+        const b = document.getElementById("m5-bloque-" + m5Nivel);
+        b.textContent = m5Nivel + ". " + texto;
+        b.classList.add("full");
+        btn.style.display = "none";
+        m5Orden.push(texto);
+        m5Nivel += 1;
+        lanzarEmojiFx("🔺");
+        if (m5Nivel > 4) {
+          const evalBtn = document.getElementById("btn-eval-m5");
+          evalBtn.style.display = "inline-block";
+          evalBtn.classList.add("g5-anim-pulse");
+        }
+      }
+
+      function evaluarM5() {
+        if (m5Orden.length !== 4) return;
+        const ok = m5Orden.every(function (txt, idx) { return txt === M5_PIEZAS[idx]; });
+        processMissionResult(
+          5,
+          ok,
+          "feedback-m5",
+          "Piramide deductiva construida correctamente.",
+          "El orden correcto es: teoria, hipotesis, datos, confirmacion."
+        );
+      }
+
+      // M6 - Licuadora
+      function initM6() {
+        reiniciarM6();
+      }
+
+      function reiniciarM6() {
+        if (state.misiones[6] !== null) return;
+        m6Cuanti = { txt: null, ok: false };
+        m6Cuali = { txt: null, ok: false };
+        const sc = document.getElementById("slot-cuanti");
+        const sl = document.getElementById("slot-cuali");
+        sc.innerHTML = "<span style=\"font-size:2rem;\">📊</span><br>+ Agregar tecnica cuantitativa";
+        sl.innerHTML = "<span style=\"font-size:2rem;\">🧠</span><br>+ Agregar tecnica cualitativa";
+        sc.classList.remove("active");
+        sl.classList.remove("active");
+        cerrarModalesLic();
+        document.getElementById("feedback-m6").style.display = "none";
+        document.getElementById("btn-eval-m6").style.display = "inline-block";
+      }
+
+      function abrirModalLic(tipo) {
+        if (state.misiones[6] !== null) return;
+        cerrarModalesLic();
+        const m = document.getElementById("modal-lic-" + tipo);
+        if (m) m.classList.add("show");
+      }
+
+      function cerrarModalesLic() {
+        document.querySelectorAll(".g5-modal").forEach(function (m) {
+          m.classList.remove("show");
+        });
+      }
+
+      function seleccionarIngrediente(tipo, texto, isCorrect) {
+        if (state.misiones[6] !== null) return;
+        cerrarModalesLic();
+        const slot = document.getElementById("slot-" + tipo);
+        slot.classList.add("active");
+        slot.innerHTML = "<span style=\"font-size:1.8rem;\">✅</span><br>" + texto;
+        if (tipo === "cuanti") m6Cuanti = { txt: texto, ok: !!isCorrect };
+        if (tipo === "cuali") m6Cuali = { txt: texto, ok: !!isCorrect };
+      }
+
+      function evaluarM6() {
+        if (!m6Cuanti.txt || !m6Cuali.txt) {
+          alert("Agrega ambos ingredientes para realizar la triangulacion.");
+          return;
+        }
+        const ok = m6Cuanti.ok && m6Cuali.ok;
+        processMissionResult(
+          6,
+          ok,
+          "feedback-m6",
+          "Triangulacion metodologica correcta.",
+          "La mezcla no fue coherente. Revisa la seleccion de tecnicas."
+        );
+      }
+
+      // Evaluacion final
+      function getParById(id) {
+        return EXAMEN_PAREJAS.find(function (item) {
+          return item.id === id;
+        });
+      }
+
+      function asegurarOrdenExamen() {
+        const ids = EXAMEN_PAREJAS.map(function (p) { return p.id; });
+        if (!state.examen.ordenConceptos || state.examen.ordenConceptos.length !== ids.length) {
+          state.examen.ordenConceptos = mezclarArreglo(ids);
+        }
+        if (!state.examen.ordenDefiniciones || state.examen.ordenDefiniciones.length !== ids.length) {
+          state.examen.ordenDefiniciones = mezclarArreglo(ids);
+        }
+        saveState();
+      }
+
+      function abrirEvaluacion() {
+        const intentadas = Object.values(state.misiones).filter(function (v) { return v !== null; }).length;
+        if (intentadas < 6) {
+          alert("Primero debe intentar las 6 misiones.");
+          return;
+        }
+        addLog("Ingreso a evaluacion final de emparejamiento.");
+        asegurarOrdenExamen();
+        mostrarPantalla("pantalla-evaluacion");
+        renderExamenEmparejamiento();
+      }
+
+      function renderExamenEmparejamiento() {
+        asegurarOrdenExamen();
+        const colConceptos = document.getElementById("col-conceptos");
+        const colDefiniciones = document.getElementById("col-definiciones");
+        const feedback = document.getElementById("feedback-examen");
+        const btnRegistro = document.getElementById("btn-ir-registro");
+
+        const emparejadosCount = Object.keys(state.examen.emparejados).filter(function (k) {
+          return !!state.examen.emparejados[k];
+        }).length;
+
+        state.examen.aciertos = emparejadosCount;
+        state.examen.puntaje = emparejadosCount * PUNTOS_EMPAREJAMIENTO;
+
+        document.getElementById("estado-pregunta").textContent = "Emparejados: " + emparejadosCount + " de 10";
+        document.getElementById("estado-puntaje").textContent = "Puntaje: " + state.examen.puntaje + " / 100";
+        document.getElementById("estado-errores-examen").textContent = "Errores: " + state.examen.errores + " / " + MAX_ERRORES_EXAMEN;
+
+        colConceptos.innerHTML = "<h3 style=\"background:#dceeff; padding:10px; border-radius:6px;\">Conceptos</h3>";
+        state.examen.ordenConceptos.forEach(function (id) {
+          const par = getParById(id);
+          if (!par) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "concepto-btn";
+          btn.textContent = par.concepto;
+          btn.onclick = function () { seleccionarConceptoExamen(id); };
+          if (state.examen.emparejados[id]) btn.classList.add("emparejado");
+          if (state.examen.conceptoActivo === id && !state.examen.emparejados[id] && !state.examen.finalizado) {
+            btn.classList.add("activo");
+          }
+          if (state.examen.finalizado) btn.disabled = true;
+          colConceptos.appendChild(btn);
+        });
+
+        colDefiniciones.innerHTML = "<h3 style=\"background:#efe2f7; padding:10px; border-radius:6px;\">Definiciones</h3>";
+        state.examen.ordenDefiniciones.forEach(function (id) {
+          const par = getParById(id);
+          if (!par) return;
+          const slot = document.createElement("div");
+          slot.className = "definicion-slot";
+          if (state.examen.emparejados[id]) {
+            slot.classList.add("lleno");
+            slot.innerHTML = "<span class=\"badge-respuesta\">OK " + par.concepto + "</span><br><div style=\"font-style:italic; margin-top:5px;\">" + par.definicion + "</div>";
+          } else {
+            slot.innerHTML = "<div style=\"font-style:italic;\">" + par.definicion + "</div><div style=\"margin-top:8px; color:#6f7f8f;\">Clic para emparejar</div>";
+            if (!state.examen.finalizado) {
+              slot.onclick = function () { intentarEmparejarExamen(id); };
+            }
+          }
+          colDefiniciones.appendChild(slot);
+        });
+
+        if (!feedback.dataset.lockedMessage) feedback.style.display = "none";
+
+        if (emparejadosCount === EXAMEN_PAREJAS.length && !state.examen.finalizado) {
+          state.examen.finalizado = true;
+          if (!state.finMs) state.finMs = Date.now();
+          addLog("Evaluacion final completada con " + emparejadosCount + " emparejamientos.");
+          saveState();
+          feedback.className = "feedback-box feedback-correcto";
+          feedback.textContent = "Excelente. Completo correctamente los 10 emparejamientos.";
+          feedback.style.display = "block";
+          feedback.dataset.lockedMessage = "done";
+          lanzarEmojiFx("🏆");
+        }
+
+        if (state.examen.finalizado && emparejadosCount < EXAMEN_PAREJAS.length && state.examen.errores >= MAX_ERRORES_EXAMEN) {
+          feedback.className = "feedback-box feedback-incorrecto";
+          feedback.textContent = "Alcanzo el limite de 5 errores. Puede continuar al registro final.";
+          feedback.style.display = "block";
+          feedback.dataset.lockedMessage = "max-errors";
+        }
+
+        btnRegistro.style.display = state.examen.finalizado ? "inline-block" : "none";
+
+        if (state.examen.finalizado && state.pantalla === "pantalla-evaluacion" && !autoContinueTimer) {
+          autoContinueTimer = setTimeout(function () {
+            autoContinueTimer = null;
+            if (state.examen.finalizado && state.pantalla === "pantalla-evaluacion") abrirRegistro();
+          }, 1600);
+        }
+      }
+
+      function seleccionarConceptoExamen(conceptoId) {
+        if (state.examen.finalizado) return;
+        if (state.examen.emparejados[conceptoId]) return;
+        state.examen.conceptoActivo = conceptoId;
+        saveState();
+        renderExamenEmparejamiento();
+      }
+
+      function intentarEmparejarExamen(definicionId) {
+        if (state.examen.finalizado) return;
+        const conceptoId = state.examen.conceptoActivo;
+        const feedback = document.getElementById("feedback-examen");
+        if (!conceptoId) {
+          feedback.className = "feedback-box feedback-incorrecto";
+          feedback.textContent = "Seleccione primero un concepto en la columna izquierda.";
+          feedback.style.display = "block";
+          delete feedback.dataset.lockedMessage;
+          return;
+        }
+
+        const correcto = conceptoId === definicionId;
+        state.examen.respuestas.push({
+          conceptoId: conceptoId,
+          definicionId: definicionId,
+          correct: correcto,
+          at: new Date().toISOString()
+        });
+
+        if (correcto) {
+          state.examen.emparejados[definicionId] = true;
+          state.examen.conceptoActivo = null;
+          const par = getParById(definicionId);
+          addLog("Emparejamiento correcto: " + (par ? par.concepto : "concepto") + ".");
+          feedback.className = "feedback-box feedback-correcto";
+          feedback.textContent = "Correcto. Emparejamiento valido.";
+          lanzarEmojiFx("✅");
+        } else {
+          state.examen.errores += 1;
+          state.examen.conceptoActivo = null;
+          addLog("Emparejamiento incorrecto en evaluacion final.");
+          if (state.examen.errores >= MAX_ERRORES_EXAMEN) {
+            state.examen.finalizado = true;
+            if (!state.finMs) state.finMs = Date.now();
+            addLog("Evaluacion final cerrada por limite de errores.");
+            feedback.className = "feedback-box feedback-incorrecto";
+            feedback.textContent = "Alcanzo el limite de 5 errores. La evaluacion finalizo.";
+            feedback.dataset.lockedMessage = "max-errors";
+          } else {
+            feedback.className = "feedback-box feedback-incorrecto";
+            feedback.textContent = "Incorrecto. Revise la relacion entre concepto y definicion.";
+          }
+          lanzarEmojiFx("❌");
+        }
+
+        feedback.style.display = "block";
+        if (!state.examen.finalizado) delete feedback.dataset.lockedMessage;
+        saveState();
+        renderExamenEmparejamiento();
+      }
+
+      function abrirRegistro() {
+        if (!state.examen.finalizado) {
+          alert("Complete primero la evaluacion final.");
+          return;
+        }
+        state.pantalla = "pantalla-registro";
+        saveState();
+        llenarRegistro();
+        mostrarPantalla("pantalla-registro");
+      }
+
+      function llenarRegistro() {
+        const fin = state.finMs || Date.now();
+        const inicioIso = state.inicioMs ? new Date(state.inicioMs).toISOString() : "";
+        const finIso = new Date(fin).toISOString();
+        const msTotal = state.inicioMs ? (fin - state.inicioMs) : 0;
+
+        const misionesOk = Object.values(state.misiones).filter(function (v) { return v === true; }).length;
+        const misionesFail = Object.values(state.misiones).filter(function (v) { return v === false; }).length;
+        const total = state.puntajeMisiones + state.examen.puntaje;
+
+        document.getElementById("reg-nombre").textContent = state.nombre || "-";
+        document.getElementById("reg-inicio").textContent = formatDateIso(inicioIso);
+        document.getElementById("reg-fin").textContent = formatDateIso(finIso);
+        document.getElementById("reg-tiempo").textContent = formatMs(msTotal);
+        document.getElementById("reg-misiones-ok").textContent = String(misionesOk);
+        document.getElementById("reg-misiones-fail").textContent = String(misionesFail);
+        document.getElementById("reg-puntos-misiones").textContent = state.puntajeMisiones + " / 60";
+        document.getElementById("reg-puntos-examen").textContent = state.examen.puntaje + " / 100";
+        document.getElementById("reg-puntos-total").textContent = total + " / 160";
+        document.getElementById("reg-eventos").textContent = String(state.logs.length);
+
+        const tbodyMisiones = document.querySelector("#tabla-misiones tbody");
+        tbodyMisiones.innerHTML = "";
+        const nombresMisiones = {
+          1: "Cinta de Tiempo",
+          2: "Decodificador de Matriz",
+          3: "Laberinto Metodologico",
+          4: "Radar de Herramientas",
+          5: "Piramide Deductiva",
+          6: "Licuadora Mixta"
+        };
+
+        for (let i = 1; i <= 6; i += 1) {
+          const tr = document.createElement("tr");
+          let estado = "Pendiente";
+          if (state.misiones[i] === true) estado = "Superada";
+          if (state.misiones[i] === false) estado = "Fallada";
+          tr.innerHTML = "<td>" + i + ". " + nombresMisiones[i] + "</td><td>" + estado + "</td><td>" + state.intentos[i] + "</td>";
+          tbodyMisiones.appendChild(tr);
+        }
+
+        const tbodyExamen = document.querySelector("#tabla-examen tbody");
+        tbodyExamen.innerHTML = "";
+        for (let j = 0; j < EXAMEN_PAREJAS.length; j += 1) {
+          const trEx = document.createElement("tr");
+          const par = EXAMEN_PAREJAS[j];
+          const id = par.id;
+          const emp = !!state.examen.emparejados[id];
+          trEx.innerHTML = "<td>" + id + "</td><td>" + par.concepto + "</td><td>" + (emp ? "Correcto" : "No emparejado") + "</td>";
+          tbodyExamen.appendChild(trEx);
+        }
+
+        const logs = document.getElementById("lista-logs");
+        logs.innerHTML = "";
+        state.logs.slice().reverse().forEach(function (log) {
+          const li = document.createElement("li");
+          li.textContent = "[" + formatDateIso(log.at) + "] " + log.message;
+          logs.appendChild(li);
+        });
+      }
+
+      function sanitizeAscii(text) {
+        return String(text || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\x20-\x7E]/g, " ");
+      }
+
+      function escapePdfText(text) {
+        return sanitizeAscii(text)
+          .replace(/\\/g, "\\\\")
+          .replace(/\(/g, "\\(")
+          .replace(/\)/g, "\\)");
+      }
+
+      function estimateTextWidth(text, size, ratio) {
+        return sanitizeAscii(text || "").length * size * (ratio || 0.52);
+      }
+
+      function centerX(text, size, ratio) {
+        const widthApprox = estimateTextWidth(text, size, ratio);
+        return Math.max(36, Math.round((612 - widthApprox) / 2));
+      }
+
+      function drawPdfText(commands, cfg) {
+        const font = cfg.font || "F1";
+        const size = cfg.size || 12;
+        const x = Math.round(cfg.x || 0);
+        const y = Math.round(cfg.y || 0);
+        const color = Array.isArray(cfg.color) ? cfg.color : null;
+        const gray = typeof cfg.gray === "number" ? cfg.gray : 0;
+        commands.push("BT");
+        commands.push("/" + font + " " + size + " Tf");
+        if (color && color.length === 3) {
+          commands.push(color[0].toFixed(3) + " " + color[1].toFixed(3) + " " + color[2].toFixed(3) + " rg");
+        } else {
+          commands.push(gray.toFixed(3) + " g");
+        }
+        commands.push(x + " " + y + " Td");
+        commands.push("(" + escapePdfText(cfg.text || "") + ") Tj");
+        commands.push("ET");
+      }
+
+      function drawPdfLine(commands, x1, y1, x2, y2, width, color) {
+        commands.push((width || 1) + " w");
+        if (Array.isArray(color) && color.length === 3) {
+          commands.push(color[0].toFixed(3) + " " + color[1].toFixed(3) + " " + color[2].toFixed(3) + " RG");
+        } else {
+          commands.push("0 0 0 RG");
+        }
+        commands.push(x1 + " " + y1 + " m " + x2 + " " + y2 + " l S");
+      }
+
+      function drawPdfRect(commands, cfg) {
+        const x = cfg.x || 0;
+        const y = cfg.y || 0;
+        const w = cfg.w || 0;
+        const h = cfg.h || 0;
+        const fill = cfg.fill || null;
+        const stroke = cfg.stroke || null;
+        const line = cfg.line || 1;
+
+        if (fill && fill.length === 3) {
+          commands.push(fill[0].toFixed(3) + " " + fill[1].toFixed(3) + " " + fill[2].toFixed(3) + " rg");
+          commands.push(x + " " + y + " " + w + " " + h + " re f");
+        }
+        if (stroke && stroke.length === 3) {
+          commands.push(line + " w");
+          commands.push(stroke[0].toFixed(3) + " " + stroke[1].toFixed(3) + " " + stroke[2].toFixed(3) + " RG");
+          commands.push(x + " " + y + " " + w + " " + h + " re S");
+        }
+      }
+
+      function wrapText(text, maxWidth, size, ratio) {
+        const words = sanitizeAscii(text || "").split(/\s+/).filter(Boolean);
+        if (!words.length) return [""];
+        const lines = [];
+        let current = words[0];
+        for (let i = 1; i < words.length; i += 1) {
+          const trial = current + " " + words[i];
+          if (estimateTextWidth(trial, size, ratio) <= maxWidth) {
+            current = trial;
+          } else {
+            lines.push(current);
+            current = words[i];
+          }
+        }
+        lines.push(current);
+        return lines;
+      }
+
+      function drawPdfWrapped(commands, cfg) {
+        const lines = wrapText(cfg.text || "", cfg.maxWidth || 400, cfg.size || 12, cfg.ratio || 0.52);
+        const lineHeight = cfg.lineHeight || ((cfg.size || 12) + 3);
+        let y = cfg.y || 0;
+        lines.forEach(function (line) {
+          let x = cfg.x || 0;
+          if (cfg.align === "center") x = centerX(line, cfg.size || 12, cfg.ratio || 0.52);
+          drawPdfText(commands, {
+            font: cfg.font || "F1",
+            size: cfg.size || 12,
+            x: x,
+            y: y,
+            color: cfg.color,
+            gray: cfg.gray,
+            text: line
+          });
+          y -= lineHeight;
+        });
+        return y;
+      }
+
+      function nivelLogro(total) {
+        if (total >= 145) return "SOBRESALIENTE";
+        if (total >= 125) return "ALTO";
+        if (total >= 100) return "SATISFACTORIO";
+        return "BASICO";
+      }
+
+      function buildDiplomaPdf(data) {
+        const c = [];
+        drawPdfRect(c, { x: 0, y: 0, w: 612, h: 792, fill: [0.95, 0.97, 1.00] });
+        drawPdfRect(c, { x: 18, y: 18, w: 576, h: 756, fill: [1.00, 1.00, 1.00], stroke: [0.78, 0.65, 0.18], line: 2.3 });
+        drawPdfRect(c, { x: 30, y: 30, w: 552, h: 732, stroke: [0.16, 0.45, 0.74], line: 1.2 });
+        drawPdfRect(c, { x: 30, y: 724, w: 552, h: 36, fill: [0.16, 0.45, 0.74] });
+        drawPdfRect(c, { x: 30, y: 692, w: 552, h: 24, fill: [0.56, 0.34, 0.67] });
+
+        drawPdfText(c, { font: "F2", size: 58, x: centerX("SEMINARIO", 58, 0.53), y: 418, color: [0.93, 0.95, 0.98], text: "SEMINARIO" });
+        drawPdfText(c, { font: "F2", size: 46, x: centerX("INVESTIGACION", 46, 0.53), y: 372, color: [0.93, 0.95, 0.98], text: "INVESTIGACION" });
+
+        drawPdfText(c, { font: "F2", size: 20, x: centerX("CERTIFICADO ACADEMICO", 20, 0.53), y: 736, color: [1.00, 1.00, 1.00], text: "CERTIFICADO ACADEMICO" });
+        drawPdfText(c, { font: "F2", size: 13, x: centerX("SEMINARIO DE INVESTIGACION I", 13, 0.52), y: 699, color: [1.00, 1.00, 1.00], text: "SEMINARIO DE INVESTIGACION I" });
+
+        drawPdfWrapped(c, {
+          font: "F2",
+          size: 15,
+          y: 656,
+          maxWidth: 520,
+          align: "center",
+          lineHeight: 18,
+          color: [0.11, 0.23, 0.36],
+          text: "UNIDAD 5: ENFOQUES CUANTITATIVO Y CUALITATIVO"
+        });
+        drawPdfText(c, { font: "F3", size: 12, x: centerX("Contexto aplicado: Gerencia Tributaria", 12, 0.50), y: 620, color: [0.33, 0.39, 0.49], text: "Contexto aplicado: Gerencia Tributaria" });
+        drawPdfText(c, { font: "F1", size: 16, x: centerX("Se certifica que", 16, 0.49), y: 604, color: [0.09, 0.15, 0.24], text: "Se certifica que" });
+
+        drawPdfRect(c, { x: 70, y: 536, w: 472, h: 48, fill: [0.96, 0.98, 1.00], stroke: [0.40, 0.58, 0.80], line: 0.9 });
+        const studentLines = wrapText(data.studentName, 430, data.studentFont, 0.52);
+        let yName = studentLines.length > 1 ? 564 : 556;
+        studentLines.forEach(function (line) {
+          drawPdfText(c, { font: "F2", size: data.studentFont, x: centerX(line, data.studentFont, 0.52), y: yName, color: [0.08, 0.26, 0.45], text: line });
+          yName -= (data.studentFont + 3);
+        });
+
+        const summary = "Completo satisfactoriamente las misiones ludicas de la Unidad 5 y la evaluacion final de emparejamiento sobre enfoques cuantitativo y cualitativo en gerencia tributaria.";
+        drawPdfWrapped(c, {
+          font: "F1",
+          size: 12,
+          y: 510,
+          maxWidth: 500,
+          align: "center",
+          lineHeight: 16,
+          color: [0.12, 0.17, 0.24],
+          text: summary
+        });
+
+        drawPdfRect(c, { x: 56, y: 208, w: 242, h: 204, fill: [0.98, 0.99, 1.00], stroke: [0.62, 0.77, 0.90], line: 0.9 });
+        drawPdfRect(c, { x: 314, y: 208, w: 242, h: 204, fill: [0.99, 0.98, 1.00], stroke: [0.79, 0.67, 0.87], line: 0.9 });
+        drawPdfText(c, { font: "F2", size: 11, x: 76, y: 392, color: [0.14, 0.35, 0.55], text: "DATOS DE CERTIFICACION" });
+        drawPdfText(c, { font: "F2", size: 11, x: 334, y: 392, color: [0.43, 0.25, 0.55], text: "RESULTADOS ACADEMICOS" });
+
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 374, text: "ID certificado: " + data.certId });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 359, text: "Fecha de emision: " + data.issueDate });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 344, text: "Fecha de inicio: " + data.startDate });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 329, text: "Fecha de cierre: " + data.endDate });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 314, text: "Tiempo invertido: " + data.duration });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 299, text: "Eventos registrados: " + data.events });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 284, text: "Misiones superadas: " + data.missionsOk + "/6" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 269, text: "Misiones falladas: " + data.missionsFail + "/6" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 72, y: 254, text: "Contexto: Gerencia Tributaria" });
+
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 374, text: "Puntaje misiones: " + data.missionPoints + "/60" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 359, text: "Puntaje evaluacion: " + data.examPoints + "/100" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 344, text: "Puntaje total: " + data.totalPoints + "/160" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 329, text: "Emparejamientos correctos: " + data.correctAnswers + "/10" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 314, text: "Errores cometidos: " + data.errorsUsed + "/5" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 299, text: "Tema: Enfoques de investigacion" });
+        drawPdfText(c, { font: "F3", size: 9.5, x: 330, y: 284, text: "Evidencia: misiones dinamicas + evaluacion" });
+        drawPdfText(c, { font: "F2", size: 12, x: 330, y: 262, color: [0.16, 0.35, 0.56], text: "Nivel de logro: " + data.level });
+
+        drawPdfRect(c, { x: 426, y: 132, w: 132, h: 70, fill: [0.95, 0.98, 1.00], stroke: [0.19, 0.47, 0.73], line: 1.0 });
+        drawPdfText(c, { font: "F2", size: 11, x: 462, y: 178, color: [0.16, 0.45, 0.74], text: "VALIDADO" });
+        drawPdfText(c, { font: "F3", size: 9, x: 444, y: 160, text: "Unidad 5 aprobada" });
+        drawPdfText(c, { font: "F3", size: 9, x: 474, y: 145, text: data.issueYear });
+
+        drawPdfLine(c, 84, 78, 280, 78, 1, [0.18, 0.18, 0.18]);
+        drawPdfLine(c, 320, 78, 516, 78, 1, [0.18, 0.18, 0.18]);
+        drawPdfText(c, { font: "F3", size: 10, x: 134, y: 62, text: "Coordinacion Academica" });
+        drawPdfText(c, { font: "F3", size: 10, x: 358, y: 62, text: data.author });
+
+        const stream = c.join("\n");
+
+        const objects = [
+          "<< /Type /Catalog /Pages 2 0 R >>",
+          "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+          "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>",
+          "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>",
+          "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>",
+          "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+          "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream"
+        ];
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        for (let i = 0; i < objects.length; i += 1) {
+          offsets.push(pdf.length);
+          pdf += (i + 1) + " 0 obj\n" + objects[i] + "\nendobj\n";
+        }
+        const xrefPos = pdf.length;
+        pdf += "xref\n0 " + (objects.length + 1) + "\n";
+        pdf += "0000000000 65535 f \n";
+        for (let j = 1; j < offsets.length; j += 1) {
+          pdf += String(offsets[j]).padStart(10, "0") + " 00000 n \n";
+        }
+        pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+        return pdf;
+      }
+
+      function descargarCertificadoPDF() {
+        const fin = state.finMs || Date.now();
+        if (!state.finMs) {
+          state.finMs = fin;
+          saveState();
+        }
+        const msTotal = state.inicioMs ? (fin - state.inicioMs) : 0;
+        const misionesOk = Object.values(state.misiones).filter(function (v) { return v === true; }).length;
+        const misionesFail = Object.values(state.misiones).filter(function (v) { return v === false; }).length;
+        const total = state.puntajeMisiones + state.examen.puntaje;
+        const today = new Date(fin);
+        const ymd = today.toISOString().slice(0, 10);
+        const certId = "SI5-" + ymd.replace(/-/g, "") + "-" + String(Math.max(1, state.logs.length)).padStart(4, "0");
+
+        let fontSize = 24;
+        const cleanName = sanitizeAscii(state.nombre || "Estudiante");
+        const nameLen = cleanName.length;
+        if (nameLen > 36) fontSize = 21;
+        if (nameLen > 48) fontSize = 18;
+
+        const payload = {
+          studentName: cleanName,
+          studentFont: fontSize,
+          certId: certId,
+          issueDate: today.toLocaleDateString("es-CO"),
+          startDate: state.inicioMs ? new Date(state.inicioMs).toLocaleDateString("es-CO") : "-",
+          endDate: today.toLocaleDateString("es-CO"),
+          issueYear: String(today.getFullYear()),
+          duration: formatMs(msTotal),
+          events: String(state.logs.length),
+          missionsOk: String(misionesOk),
+          missionsFail: String(misionesFail),
+          missionPoints: String(state.puntajeMisiones),
+          examPoints: String(state.examen.puntaje),
+          totalPoints: String(total),
+          correctAnswers: String(state.examen.aciertos),
+          errorsUsed: String(state.examen.errores),
+          level: nivelLogro(total),
+          author: AUTHOR_NAME
+        };
+
+        const pdfContent = buildDiplomaPdf(payload);
+        const bytes = new Uint8Array(pdfContent.length);
+        for (let i = 0; i < pdfContent.length; i += 1) {
+          bytes[i] = pdfContent.charCodeAt(i) & 0xff;
+        }
+        const blob = new Blob([bytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const safe = cleanName.replace(/\s+/g, "_");
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Diploma_Seminario_Investigacion_Unidad5_" + safe + ".pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+        addLog("Diploma PDF descargado.");
+      }
+
+      function reiniciarAplicacion() {
+        const ok = confirm("Desea reiniciar la aplicacion y borrar esta sesion?");
+        if (!ok) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+
+      function bootstrap() {
+        window.addEventListener("online", verificarRed);
+        window.addEventListener("offline", verificarRed);
+        verificarRed();
+
+        window.iniciarAventura = iniciarAventura;
+        window.abrirMision = abrirMision;
+        window.volverHub = volverHub;
+
+        window.iniciarCintaM1 = iniciarCintaM1;
+        window.cintaRespuestaM1 = cintaRespuestaM1;
+
+        window.reiniciarM2 = reiniciarM2;
+        window.evaluarM2 = evaluarM2;
+
+        window.reiniciarM3 = reiniciarM3;
+        window.clickLaberintoM3 = clickLaberintoM3;
+
+        window.reiniciarM4 = reiniciarM4;
+        window.calibrarRadarM4 = calibrarRadarM4;
+
+        window.limpiarM5 = limpiarM5;
+        window.evaluarM5 = evaluarM5;
+
+        window.reiniciarM6 = reiniciarM6;
+        window.abrirModalLic = abrirModalLic;
+        window.seleccionarIngrediente = seleccionarIngrediente;
+        window.evaluarM6 = evaluarM6;
+
+        window.abrirEvaluacion = abrirEvaluacion;
+        window.abrirRegistro = abrirRegistro;
+        window.descargarCertificadoPDF = descargarCertificadoPDF;
+        window.reiniciarAplicacion = reiniciarAplicacion;
+
+        if (state.nombre) {
+          document.getElementById("input-nombre").value = state.nombre;
+          document.getElementById("display-nombre").textContent = state.nombre;
+        }
+        actualizarHub();
+
+        if (state.pantalla === "pantalla-hub") {
+          mostrarPantalla("pantalla-hub");
+          return;
+        }
+        if (state.pantalla === "pantalla-evaluacion") {
+          mostrarPantalla("pantalla-evaluacion");
+          renderExamenEmparejamiento();
+          return;
+        }
+        if (state.pantalla === "pantalla-registro") {
+          llenarRegistro();
+          mostrarPantalla("pantalla-registro");
+          return;
+        }
+        mostrarPantalla("pantalla-login");
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>
